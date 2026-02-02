@@ -314,7 +314,6 @@ class Simulator:
         model.load_state_dict(
             torch.load(model_weights, map_location=self.device_ml, weights_only=True)
         )
-        torch.jit.enable_onednn_fusion(True)
         model_scripted = torch.jit.script(model)
         self.logger.info(f"Initialized Model.")
         force_module = ForceModule(
